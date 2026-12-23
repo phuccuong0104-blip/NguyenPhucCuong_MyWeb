@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Máy chủ: 127.0.0.1
--- Thời gian đã tạo: Th12 23, 2026 lúc 09:48 AM
+-- Thời gian đã tạo: Th12 23, 2026 lúc 10:03 AM
 -- Phiên bản máy phục vụ: 10.4.32-MariaDB
 -- Phiên bản PHP: 8.2.12
 
@@ -79,6 +79,36 @@ CREATE TABLE `products` (
   `updated_at` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `users`
+--
+
+CREATE TABLE `users` (
+  `id` int(11) NOT NULL,
+  `fullname` varchar(100) NOT NULL,
+  `username` varchar(50) NOT NULL,
+  `email` varchar(150) NOT NULL,
+  `password_hash` varchar(255) NOT NULL,
+  `phone` varchar(20) DEFAULT NULL,
+  `address` varchar(255) DEFAULT NULL,
+  `avatar` varchar(255) DEFAULT NULL,
+  `role` varchar(20) NOT NULL DEFAULT 'customer',
+  `status` tinyint(4) NOT NULL DEFAULT 1,
+  `created_at` datetime DEFAULT current_timestamp(),
+  `updated_at` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Đang đổ dữ liệu cho bảng `users`
+--
+
+INSERT INTO `users` (`id`, `fullname`, `username`, `email`, `password_hash`, `phone`, `address`, `avatar`, `role`, `status`, `created_at`, `updated_at`) VALUES
+(1, 'Quản Trị Viên', 'admin', 'admin@myshop.local', '$2y$10$phazNo.vwOkE6lXTaJ.tfezZE7o9YUt9R507laBYO6EDpzX3HxbbC', '0900000001', 'TP.HCM', 'avt-admin.png', 'admin', 1, '2026-12-23 16:02:17', '2026-12-23 16:02:17'),
+(2, 'Nhân Viên Kho', 'staff', 'staff@myshop.local', '$2y$10$phazNo.vwOkE6lXTaJ.tfezZE7o9YUt9R507laBYO6EDpzX3HxbbC', '0900000002', 'TP.HCM', 'avt-staff.png', 'staff', 1, '2026-12-23 16:02:17', '2026-12-23 16:02:17'),
+(3, 'Khách Hàng Mẫu', 'customer', 'customer@myshop.local', '$2y$10$phazNo.vwOkE6lXTaJ.tfezZE7o9YUt9R507laBYO6EDpzX3HxbbC', '0900000003', 'TP.HCM', 'avt-user.png', 'customer', 1, '2026-12-23 16:02:17', '2026-12-23 16:02:17');
+
 --
 -- Chỉ mục cho các bảng đã đổ
 --
@@ -108,6 +138,14 @@ ALTER TABLE `products`
   ADD KEY `brand_id` (`brand_id`);
 
 --
+-- Chỉ mục cho bảng `users`
+--
+ALTER TABLE `users`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `username` (`username`),
+  ADD UNIQUE KEY `email` (`email`);
+
+--
 -- AUTO_INCREMENT cho các bảng đã đổ
 --
 
@@ -128,6 +166,12 @@ ALTER TABLE `categories`
 --
 ALTER TABLE `products`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT cho bảng `users`
+--
+ALTER TABLE `users`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- Các ràng buộc cho các bảng đã đổ
